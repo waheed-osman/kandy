@@ -1,10 +1,9 @@
-name: Build Windows EXE
+name: Build Windows App
 
 on:
-  workflow_dispatch:
   push:
-    tags:
-      - "v*"
+    branches: ["main", "master"]
+  workflow_dispatch:
 
 jobs:
   build-windows:
@@ -25,18 +24,16 @@ jobs:
         run: npm run build
 
       - name: Install Electron packager
-        run: npm install --no-save electron electron-builder --legacy-peer-deps
+        run: npm install --no-save electron @electron/packager --legacy-peer-deps
 
-      - name: Configure Electron build metadata
-        shell: pwsh
-        run: |
-          node -e "const fs=require('fs'),p=JSON.parse(fs.readFileSync('package.json','utf8'));p.main='electron/main.cjs';p.build={appId:'com.sweetcrush.desktop',productName:'Sweet Crush',directories:{output:'release'},files:['dist/**/*','electron/**/*','public/icon.ico'],win:{target:'portable',icon:'public/icon.ico'}};fs.writeFileSync('package.json',JSON.stringify(p,null,2));"
+      - name: Prepare Electron metadata
+        run: node scripts/prepare-electron.mjs
 
-      - name: Build Portable Windows EXE
-        run: npx electron-builder --win portable
+      - name: Package Windows App
+        run: npx @electron/packager . "SweetCrush" --platform=win32 --arch=x64 --icon=public/icon.ico --out=release --overwrite --ignore="^/src" --ignore="^/public/assets/aistudio" --ignore="^/scripts" --ignore="^/\.git" --ignore="^/\.github"
 
-      - name: Upload Windows EXE Artifact
+      - name: Upload Windows App Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sweet-Crush-Windows-EXE
-          path: release/*.exe
+          name: SweetCrush-Windows-x64
+          path: release/SweetCrush-win32-x64
