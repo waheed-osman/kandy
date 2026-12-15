@@ -30,7 +30,10 @@ jobs:
         run: node scripts/prepare-electron.mjs
 
       - name: Package Windows App
-        run: npx @electron/packager . "SweetCrush" --platform=win32 --arch=x64 --icon=public/icon.ico --out=release --overwrite --ignore="^/src" --ignore="^/public/assets/aistudio" --ignore="^/scripts" --ignore="^/\.git" --ignore="^/\.github"
+        shell: pwsh
+        run: |
+          $ev = node -p "require('./node_modules/electron/package.json').version"
+          npx @electron/packager . "SweetCrush" --platform=win32 --arch=x64 --electron-version="$ev" --icon=public/icon.ico --out=release --overwrite --ignore="^/(src|scripts|node_modules|public/assets/aistudio|\.git|\.github)"
 
       - name: Upload Windows App Artifact
         uses: actions/upload-artifact@v4
