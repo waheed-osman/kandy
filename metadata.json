@@ -1,0 +1,6 @@
+{
+  "name": "سويت كراش — Sweet Crush",
+  "description": "لعبة مطابقة الحلوى للويندوز وسطح المكتب مع مراحل متدرجة، حلويات خاصة، ومؤثرات صوتية وبصرية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
