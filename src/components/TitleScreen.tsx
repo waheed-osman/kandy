@@ -3,6 +3,7 @@ import { Play, Star, Lock, Volume2, VolumeX, Trophy } from 'lucide-react';
 import { LEVELS } from '../game/levels';
 import { SavedProgress } from '../game/types';
 import backdropImg from '../assets/images/candy_kingdom_backdrop_1797355470713.jpg';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface TitleScreenProps {
   progress: SavedProgress;
@@ -66,19 +67,22 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             النجوم: {totalStars} / {maxStars}
           </span>
         </div>
-        <button
-          type="button"
-          onClick={onToggleMute}
-          className="flex items-center gap-2 rounded-lg border border-amber-200/15 bg-[#231528]/80 px-3.5 py-2 text-sm font-medium text-amber-50 transition-colors hover:bg-[#321f39] focus-visible:outline-2 focus-visible:outline-amber-400 whitespace-nowrap shrink-0 cursor-pointer"
-          aria-label={progress.muted ? 'تفعيل الصوت' : 'كتم الصوت'}
-        >
-          {progress.muted ? (
-            <VolumeX className="h-4 w-4 text-rose-400" />
-          ) : (
-            <Volume2 className="h-4 w-4 text-amber-400" />
-          )}
-          <span>{progress.muted ? 'الصوت مكتوم' : 'الصوت مفعل'}</span>
-        </button>
+        <div className="flex items-center gap-2.5">
+          <PWAInstallButton />
+          <button
+            type="button"
+            onClick={onToggleMute}
+            className="flex items-center gap-2 rounded-lg border border-amber-200/15 bg-[#231528]/80 px-3.5 py-2 text-sm font-medium text-amber-50 transition-colors hover:bg-[#321f39] focus-visible:outline-2 focus-visible:outline-amber-400 whitespace-nowrap shrink-0 cursor-pointer"
+            aria-label={progress.muted ? 'تفعيل الصوت' : 'كتم الصوت'}
+          >
+            {progress.muted ? (
+              <VolumeX className="h-4 w-4 text-rose-400" />
+            ) : (
+              <Volume2 className="h-4 w-4 text-amber-400" />
+            )}
+            <span>{progress.muted ? 'الصوت مكتوم' : 'الصوت مفعل'}</span>
+          </button>
+        </div>
       </div>
 
       {/* Main Layout: Title Lockup + Primary CTA on calm right space, Level Map on left */}

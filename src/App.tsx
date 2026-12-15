@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { GameBoard } from './components/GameBoard';
 import { GameModals } from './components/GameModals';
+import { OfflineIndicator } from './components/PWAInstallButton';
 import { TitleScreen } from './components/TitleScreen';
 import { soundEngine } from './game/audio';
 import { LEVELS } from './game/levels';
@@ -212,6 +213,7 @@ export default function App() {
         onNextLevel={handleNextLevel}
         onExitToMenu={handleExitToMenu}
       />
+      <OfflineIndicator />
     </main>
   );
 }

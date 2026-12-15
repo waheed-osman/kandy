@@ -1,0 +1,42 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install web dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build web bundle
+        run: npm run build
+
+      - name: Install Electron packager
+        run: npm install --no-save electron electron-builder --legacy-peer-deps
+
+      - name: Configure Electron build metadata
+        shell: pwsh
+        run: |
+          node -e "const fs=require('fs'),p=JSON.parse(fs.readFileSync('package.json','utf8'));p.main='electron/main.cjs';p.build={appId:'com.sweetcrush.desktop',productName:'Sweet Crush',directories:{output:'release'},files:['dist/**/*','electron/**/*','public/icon.ico'],win:{target:'portable',icon:'public/icon.ico'}};fs.writeFileSync('package.json',JSON.stringify(p,null,2));"
+
+      - name: Build Portable Windows EXE
+        run: npx electron-builder --win portable
+
+      - name: Upload Windows EXE Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sweet-Crush-Windows-EXE
+          path: release/*.exe
